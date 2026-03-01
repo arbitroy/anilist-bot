@@ -19,13 +19,13 @@ async function deployCommands() {
 
         if (GUILD_ID) {
             // Guild commands update instantly — best for dev/testing
-            await rest.put(Routes.applicationGuildCommands(APP_ID, GUILD_ID), {
+            await rest.put(Routes.applicationGuildCommands(APP_ID!, GUILD_ID), {
                 body: commands,
             });
             console.log(`✅ Registered commands to guild ${GUILD_ID} (instant update)`);
         } else {
             // Global commands take up to 1 hour to propagate
-            await rest.put(Routes.applicationCommands(APP_ID), {
+            await rest.put(Routes.applicationCommands(APP_ID!), {
                 body: commands,
             });
             console.log('✅ Registered global commands (may take up to 1 hour to appear)');
